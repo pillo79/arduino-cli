@@ -1312,6 +1312,13 @@ implementation also seems different (does not wait for the port after the reset,
 IDE to prevent opening the wrong port on the serial monitor, and does not have a shorter timeout when the port never
 disappears).
 
+#### Upload temporary directory
+
+The property **{runtime.temp.path}** contains the absolute path of an empty, writable temporary directory, that can be
+used by the upload, program, erase and bootloader recipes to store intermediate files. A new directory is created for
+each upload or burn bootloader action, it is shared by all the recipes run during that action and it is deleted when the
+action is completed. This property was added in Arduino CLI 1.6.0.
+
 #### Upload Using Programmer by default
 
 If the **upload.protocol** property is not defined for a board, the Arduino IDE's "Upload" process will use the same

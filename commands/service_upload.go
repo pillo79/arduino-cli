@@ -381,6 +381,15 @@ func (s *arduinoCoreServerImpl) runProgramAction(ctx context.Context, pme *packa
 		uploadProperties.Merge(programmer.Properties)
 	}
 
+	// Create a temporary directory that the upload recipes can use as scratch
+	// space, it is removed when the upload action is completed.
+	tempPath, err := paths.MkTempDir("", "arduino-upload-")
+	if err != nil {
+		return nil, &cmderrors.PermissionDeniedError{Message: i18n.Tr("Cannot create temporary directory for upload"), Cause: err}
+	}
+	defer tempPath.RemoveAll()
+	uploadProperties.SetPath("runtime.temp.path", tempPath)
+
 	// Add user provided custom upload properties
 	if p, err := properties.LoadFromSlice(requestUploadProperties); err == nil {
 		uploadProperties.Merge(p)
